@@ -82,6 +82,7 @@ export const projects = [
     github: null,
   },
 
+
   {
     id: "internship-finder",
     title: "Internship Finder",
@@ -109,6 +110,6 @@ export const projects = [
       "Aims to bring relevant listings into one simple, student-friendly place.",
     ],
 
-    github: null,
+    github: "https://github.com/milanar292/internship-finder",,
   },
 ];
