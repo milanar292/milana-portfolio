@@ -9,12 +9,16 @@ const badgeStyles = {
 
 function List({ title, items }) {
   if (!items?.length) return null;
+
   return (
     <div>
-      <p className="font-mono text-xs uppercase tracking-widest text-muted mb-2">{title}</p>
+      <p className="font-mono text-xs uppercase tracking-widest text-muted mb-2">
+        {title}
+      </p>
+
       <ul className="space-y-1.5 list-disc list-inside text-sm text-ink/85">
-        {items.map((it) => (
-          <li key={it}>{it}</li>
+        {items.map((item) => (
+          <li key={item}>{item}</li>
         ))}
       </ul>
     </div>
@@ -23,6 +27,10 @@ function List({ title, items }) {
 
 export default function ProjectCard({ project, index }) {
   const [open, setOpen] = useState(false);
+
+  const isPdf =
+    project.certificate &&
+    project.certificate.toLowerCase().endsWith(".pdf");
 
   return (
     <motion.article
@@ -38,28 +46,68 @@ export default function ProjectCard({ project, index }) {
             <h3 className="font-display text-xl font-semibold tracking-tight">
               {project.title}
             </h3>
+
             {project.subtitle && (
               <p className="text-muted text-sm mt-1">{project.subtitle}</p>
             )}
           </div>
+
           <span
-            className={`font-mono text-[11px] uppercase tracking-wider px-3 py-1 rounded-full border ${badgeStyles[project.badgeTone] || badgeStyles.muted}`}
+            className={`font-mono text-[11px] uppercase tracking-wider px-3 py-1 rounded-full border ${
+              badgeStyles[project.badgeTone] || badgeStyles.muted
+            }`}
           >
             {project.badge}
           </span>
         </div>
 
-        <p className="mt-4 text-ink/85 leading-relaxed">{project.description}</p>
+        <p className="mt-4 text-ink/85 leading-relaxed">
+          {project.description}
+        </p>
 
-        {project.hasScreenshots && (
-          <div className="mt-5 rounded-xl border border-dashed border-border bg-bg/40 h-40 flex items-center justify-center">
-            <span className="font-mono text-xs text-muted">[ project screenshots placeholder ]</span>
+        {/* Screenshots */}
+        {project.screenshots && project.screenshots.length > 0 && (
+          <div className="mt-6">
+            <h4 className="font-mono text-xs uppercase tracking-widest text-muted mb-3">
+              Project Screenshots
+            </h4>
+
+            <div className="grid md:grid-cols-2 gap-4">
+              {project.screenshots.map((img, i) => (
+                <img
+                  key={i}
+                  src={img}
+                  alt={`${project.title} Screenshot ${i + 1}`}
+                  className="rounded-xl border border-border w-full object-cover hover:scale-[1.02] transition duration-300"
+                />
+              ))}
+            </div>
           </div>
         )}
 
-        {project.hasCertificate && (
-          <div className="mt-5 rounded-xl border border-dashed border-border bg-bg/40 h-32 flex items-center justify-center">
-            <span className="font-mono text-xs text-muted">[ certificate image placeholder ]</span>
+        {/* Certificate */}
+        {project.certificate && (
+          <div className="mt-6">
+            <h4 className="font-mono text-xs uppercase tracking-widest text-muted mb-3">
+              Certificate
+            </h4>
+
+            {isPdf ? (
+              <a
+                href={project.certificate}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border hover:border-copper transition-colors"
+              >
+                📄 View Certificate
+              </a>
+            ) : (
+              <img
+                src={project.certificate}
+                alt="Certificate"
+                className="rounded-xl border border-border w-full max-w-3xl mx-auto"
+              />
+            )}
           </div>
         )}
 
@@ -74,6 +122,7 @@ export default function ProjectCard({ project, index }) {
               Repository ↗
             </a>
           )}
+
           <button
             onClick={() => setOpen((o) => !o)}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-bg/60 border border-border text-sm font-medium hover:border-copper transition-colors"
@@ -100,17 +149,21 @@ export default function ProjectCard({ project, index }) {
                   <p className="font-mono text-xs uppercase tracking-widest text-muted mb-2">
                     Worked With
                   </p>
+
                   <div className="flex flex-wrap gap-2 mb-2">
-                    {project.workedWith.map((t) => (
+                    {project.workedWith.map((tech) => (
                       <span
-                        key={t}
+                        key={tech}
                         className="px-2.5 py-1 rounded-full text-xs border border-border text-muted"
                       >
-                        {t}
+                        {tech}
                       </span>
                     ))}
                   </div>
-                  <p className="text-xs text-muted">{project.workedWithNote}</p>
+
+                  <p className="text-xs text-muted">
+                    {project.workedWithNote}
+                  </p>
                 </div>
               )}
 
@@ -122,34 +175,51 @@ export default function ProjectCard({ project, index }) {
                     </p>
                     <p className="text-sm text-ink/85">{project.problem}</p>
                   </div>
+
                   <div>
                     <p className="font-mono text-xs uppercase tracking-widest text-muted mb-2">
                       Solution
                     </p>
                     <p className="text-sm text-ink/85">{project.solution}</p>
                   </div>
+
                   <div>
                     <p className="font-mono text-xs uppercase tracking-widest text-muted mb-2">
                       Current Progress
                     </p>
-                    <p className="text-sm text-ink/85">{project.currentProgress}</p>
+                    <p className="text-sm text-ink/85">
+                      {project.currentProgress}
+                    </p>
                   </div>
+
                   <div>
                     <p className="font-mono text-xs uppercase tracking-widest text-muted mb-2">
                       Future Scope
                     </p>
-                    <p className="text-sm text-ink/85">{project.futureScope}</p>
+                    <p className="text-sm text-ink/85">
+                      {project.futureScope}
+                    </p>
                   </div>
                 </div>
               )}
 
               <List title="Current Features" items={project.currentFeatures} />
+
               <List title="Future Roadmap" items={project.futureRoadmap} />
-              <List title="Problems Being Solved" items={project.problemsSolved} />
+
+              <List
+                title="Problems Being Solved"
+                items={project.problemsSolved}
+              />
 
               <List title="Lessons Learned" items={project.lessons} />
+
               <List title="Challenges" items={project.challenges} />
-              <List title="Future Improvements" items={project.futureImprovements} />
+
+              <List
+                title="Future Improvements"
+                items={project.futureImprovements}
+              />
             </div>
           </motion.div>
         )}
