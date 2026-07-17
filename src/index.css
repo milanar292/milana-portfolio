@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0b0e12;
+  --surface: #12161c;
+  --border: #232a33;
+  --ink: #e7eaee;
+  --muted: #8b95a1;
+  --copper: #c3733f;
+  --copper-soft: rgba(195, 115, 63, 0.14);
+  --teal: #4fa8a0;
+}
+
+.light {
+  --bg: #f5f6f2;
+  --surface: #ffffff;
+  --border: #e2e5e0;
+  --ink: #14181d;
+  --muted: #5b6470;
+  --copper: #a85c2c;
+  --copper-soft: rgba(168, 92, 44, 0.1);
+  --teal: #2f8a82;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--copper);
+  color: #fff;
+}
+
+/* visible keyboard focus, per accessibility floor */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.circuit-dot {
+  stroke-dasharray: 4 6;
+}
+
+.grain-bg {
+  background-image: radial-gradient(var(--border) 0.6px, transparent 0.6px);
+  background-size: 18px 18px;
+}
