@@ -76,28 +76,3 @@ npm run preview   # sanity-check the production build locally
 
 The static site is output to `dist/`.
 
-## Before you publish — replace these placeholders
-
-1. **Resume** — drop your actual `resume.pdf` into `public/` (the Contact button already
-   links to `/resume.pdf`).
-2. **Contact links** — update the LinkedIn and email URLs in `src/components/Contact.jsx`.
-3. **Screenshots** — replace the dashed placeholder boxes in `src/components/ProjectCard.jsx`
-   with real `<img>` tags once you have SolYield screenshots and the Tink-Her Hack
-   certificate image (see `src/assets/README.md`).
-4. **GitHub repo link** — the SolYield repository link is already wired up
-   (`https://github.com/milanar292/solyield_app`); double-check it's still public before
-   sharing this with recruiters.
-
-## SEO
-
-Meta title, description, `theme-color`, and Open Graph tags are set in `index.html`.
-Update the description if your focus area shifts.
-
-## Accessibility & motion
-
-- Visible focus rings on all links/buttons (`:focus-visible` in `src/index.css`).
-- `prefers-reduced-motion` is respected — animations collapse to near-instant for users
-  who've asked for reduced motion at the OS level.
-- Color contrast was chosen to hold up in both dark and light themes.
-
-See `DEPLOYMENT.md` for hosting instructions.
